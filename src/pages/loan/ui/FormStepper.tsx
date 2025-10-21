@@ -21,9 +21,13 @@ export const FormStepper = () => {
     shouldUnregister: false,
   });
 
+  const {
+    formState: { isDirty },
+  } = methods;
+
   const navigate = useNavigate();
 
-  useStepGuard({ getValues: methods.getValues, onTrigger: () => navigate("/") });
+  useStepGuard({ isDirty, onTrigger: () => navigate("/", { replace: true }) });
 
   const onSubmit = (data: LoanFormData) => console.log(data);
 

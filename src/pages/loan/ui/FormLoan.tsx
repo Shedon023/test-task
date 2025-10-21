@@ -5,7 +5,6 @@ import { type LoanFormData } from "../schema/schema";
 import { SliderField } from "./SliderField";
 import { useLoanSumbit } from "../hooks/useLoanSubmit";
 import { useState } from "react";
-
 import { FinalModal } from "./FinalModal";
 import { ArrowLeft } from "lucide-react";
 

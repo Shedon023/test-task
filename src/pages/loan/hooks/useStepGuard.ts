@@ -1,24 +1,15 @@
 import { useEffect } from "react";
-import type { FieldValues, UseFormGetValues } from "react-hook-form";
 
-type useStepGuardConfig<T extends FieldValues> = {
+type useStepGuardConfig = {
   onTrigger: () => void;
-  getValues: UseFormGetValues<T>;
+  isDirty: boolean;
 };
 
-export const useStepGuard = <T extends Record<string, unknown>>({
-  onTrigger,
-
-  getValues,
-}: useStepGuardConfig<T>) => {
+export const useStepGuard = ({ onTrigger, isDirty }: useStepGuardConfig) => {
   useEffect(() => {
-    const checkPrevStepCompletion = async () => {
-      const touchedFields = getValues(undefined, { touchedFields: true });
-      if (Object.keys(touchedFields).length === 0) {
-        onTrigger();
-      }
-    };
-    checkPrevStepCompletion();
+    if (!isDirty) {
+      onTrigger();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 };
