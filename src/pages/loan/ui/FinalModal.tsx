@@ -1,20 +1,15 @@
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/shared/ui/dialog";
 
-export const FinalModal = ({
-  firstName,
-  lastName,
-  loanAmount,
-  loanTerm,
-  isOpen,
-  onOpenChange,
-}: {
+type FinalModalProps = {
   firstName: string | undefined;
   lastName: string | undefined;
   loanAmount: number | undefined;
   loanTerm: number | undefined;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-}) => {
+};
+
+export const FinalModal = ({ firstName, lastName, loanAmount, loanTerm, isOpen, onOpenChange }: FinalModalProps) => {
   return (
     <Dialog onOpenChange={onOpenChange} open={isOpen}>
       <DialogContent className='flex flex-col h-[300px]'>

@@ -1,20 +1,19 @@
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
-import { useController, type Control } from "react-hook-form";
+import { useController } from "react-hook-form";
 
 type TextFieldProps = {
   name: string;
-  control?: Control;
   label: string;
   placeholder: string;
   className?: string;
 };
 
-export const TextField = ({ name, control, label, placeholder }: TextFieldProps) => {
+export const TextField = ({ name, label, placeholder }: TextFieldProps) => {
   const {
     field,
     fieldState: { error },
-  } = useController({ name, defaultValue: "", control });
+  } = useController({ name, defaultValue: "" });
 
   return (
     <div className='flex flex-col gap-1 w-full'>
